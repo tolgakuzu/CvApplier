@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Test a Python job matcher by changing the evidence behind an AI recommendation.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CvApplier · Match lab</title><style>:root{--ink:#15161c;--blue:#3b43e8;--lime:#d2ff5a;--paper:#f3f3f7;--line:#d7d8e2;--muted:#595a6e;--rail:220px;--pad:clamp(24px,4vw,72px);--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+a:hover,summary:hover{color:var(--blue)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:transparent;font-weight:650}
+:focus-visible{outline:3px solid #ff724c;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.07;letter-spacing:-.029em;font-weight:780;text-wrap:balance}
+p{max-width:62ch}
+p+p{margin-top:10px}
+h2{font-size:clamp(23px,2.15vw,32px)}
+h3{font-size:21px}
+header{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--ink);color:white;padding:32px 18px;display:flex;flex-direction:column;overflow:auto}
+.brand{display:flex;align-items:center;gap:9px;font-size:25px;letter-spacing:-1.2px;font-weight:800;padding:0 7px;text-decoration:none}
+.brand:hover{color:var(--lime)}
+.eyebrow,.kicker,.ehead,.logtitle{font:600 12px/1.5 var(--mono);letter-spacing:1px;text-transform:uppercase}
+header .kicker{margin:64px 12px 14px;color:#a0a1af;font-size:11px}
+nav{display:grid;gap:6px}
+nav a{display:flex;gap:13px;align-items:center;text-decoration:none;color:#dedee7;font-weight:600;font-size:15px;padding:13px;border-radius:6px}
+nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+nav a:hover{background:#30313e;color:white}
+nav a[aria-current]{background:var(--lime);color:var(--ink)}
+.offline{margin-top:auto;padding:42px 10px 0;font-weight:650;font-size:14px}
+.offline i{display:inline-block;background:var(--lime);width:9px;height:9px;border-radius:50%;margin-right:5px}
+.offline p{margin:10px 0 20px;font-size:13px;line-height:1.6;font-weight:400;color:#b9bac9}
+.ruler{height:10px;background:repeating-linear-gradient(90deg,#777985 0 1px,transparent 1px 6px)}
+main{margin-left:var(--rail);max-width:1650px}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:var(--blue);color:white;min-height:228px;display:flex;align-items:center;padding:32px var(--pad)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,transparent 97%,#ffffff21 97%),linear-gradient(transparent 97%,#ffffff21 97%);background-size:26px 26px;mask-image:linear-gradient(90deg,transparent 20%,black 100%)}
+.eyebrow{color:var(--lime);font-size:12px;letter-spacing:1.4px}
+h1{font-size:clamp(50px,6vw,92px);letter-spacing:-.042em;margin:7px 0 11px;font-weight:820}
+h1 span,h1 em{color:var(--lime);font-style:normal}
+.hero p{font-size:clamp(15px,1.35vw,18px);line-height:1.45;letter-spacing:-.01em;max-width:49ch;color:#f2f2ff}
+.hero>div:has(+svg){width:62%}
+.loupe{width:39%;height:auto;max-height:97%;position:absolute;right:3%;bottom:0}
+.desk{max-width:1350px;padding:30px var(--pad)}
+.solid,.btn{display:inline-block;text-decoration:none;font-weight:650;background:var(--ink);color:white;padding:13px 21px;border-radius:6px;font-size:15px;white-space:nowrap}
+.solid:hover,.btn:hover{background:#2e31b8;color:white}
+.end,.line,.heading,.decision,.dialogHead,.logtitle{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.end{margin-top:20px;color:var(--muted);font-size:14px}
+.end a{font-weight:650;color:#3038ce;text-decoration:none}
+.end a:hover{text-decoration:underline}
+details{border-top:1px solid var(--line)}
+summary{font-weight:650;cursor:pointer;padding:16px 0}
+details p{margin-bottom:15px;color:var(--muted)}
+@media(min-width:1870px){main{border-right:1px solid var(--line);margin-inline:auto}body{padding-left:var(--rail)}}
+@media(max-width:1020px){
+:root{--rail:0px}
+header{position:static;width:100%;padding:15px var(--pad);flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+.brand{padding:0;font-size:23px}
+.brand svg{width:29px;height:31px}
+header .kicker,.offline{display:none}
+nav{display:flex;gap:3px}
+nav a{padding:10px 13px;gap:8px;font-size:14px}
+.hero{min-height:188px;padding-block:26px}
+}
+@media(max-width:700px){
+:root{--pad:18px}
+header{flex-wrap:wrap;padding-block:14px 12px}
+.offline{order:1;display:block;font-size:12px;font-weight:500;padding:0;margin:0}
+.offline p,.ruler{display:none}
+nav{order:2;width:100%}
+nav svg{display:none}
+nav a{flex:1;justify-content:center;font-size:clamp(12px,3.4vw,14px);white-space:nowrap;padding-inline:3px}
+.hero{padding-block:20px;min-height:0}
+.hero>div:has(+svg){width:100%}
+.loupe{width:34%;top:6px;right:-1%}
+.hero p{font-size:15px}
+.eyebrow{font-size:10px;letter-spacing:.6px}
+h1{font-size:clamp(34px,9vw,54px);margin:9px 0 16px}
+.desk{padding-block:18px}
+.end{align-items:flex-start;flex-direction:column;gap:9px}
+}
+@media(prefers-reduced-motion:no-preference){.glass{animation:inspect 6s ease-in-out infinite;transform-origin:302px 130px}@keyframes inspect{0%,74%,100%{transform:rotate(0)}84%{transform:rotate(6deg)}}}
+@media print{header,.loupe,.actions,.tools,.end{display:none}main{margin:0}.hero{color:black;background:none;min-height:auto}.hero p,.eyebrow{color:inherit}}
+.cases{display:flex;gap:10px;margin-bottom:22px}
+.cases button{display:flex;gap:10px;align-items:center;padding:10px 18px 10px 11px;border:1px solid #c3c5d1;border-radius:6px;font-size:15px;background:white}
+.cases button span{font:600 13px var(--mono);padding:4px 7px;border-radius:4px;background:#ececf4}
+.cases button:hover{border-color:var(--blue)}
+.cases button[aria-pressed=true]{color:white;border-color:var(--ink);background:var(--ink)}
+.cases button[aria-pressed=true] span{background:var(--lime);color:var(--ink)}
+.sheet,.testbed,.flow{background:#fff;border-radius:10px;border:1.5px solid var(--ink);overflow:hidden;box-shadow:3px 4px var(--ink)}
+.heading{padding:22px 28px}
+.sheet .kicker,.testbed .kicker,.dialogHead .kicker{color:#343cb8;display:block;margin-bottom:8px}
+.score{text-align:right;line-height:1;font-weight:750;font-size:20px;letter-spacing:-1px;min-width:102px}
+.score strong{font-size:44px;letter-spacing:-3px;margin-right:3px}
+.meter{margin-top:9px;height:8px;background:linear-gradient(90deg,var(--blue) var(--score),#dcdeeb var(--score));mask:repeating-linear-gradient(90deg,black 0 8%,transparent 8% 10%)}
+.ehead,.pair{display:grid;grid-template-columns:minmax(0,4fr) 70px minmax(0,6fr);padding:14px 28px;align-items:center;border-top:1px solid var(--line);gap:12px}
+.ehead{background:#eff0ff;color:#4b4e75;padding-block:10px;font-size:11px}
+.ehead span:last-child{grid-column:3}
+.pair{font-size:16px;letter-spacing:-.015em}
+.pair>div:first-child{font-weight:650}
+.pair i{font-style:normal;font-weight:800;text-align:center;background:var(--lime);border-radius:50%;width:26px;line-height:26px;margin:auto;position:relative}
+.pair i:before,.pair i:after{content:"";width:20px;border-top:1px dashed #91939f;position:absolute;top:50%;right:100%}
+.pair i:after{left:100%}
+.pair .absent,.blocked{background:#ffccbd}
+.missing{color:#9f2819;text-decoration:line-through}
+.missing small{display:block;font-weight:600}
+.tools,.controls{display:flex;gap:22px;flex-wrap:wrap}
+.tools{padding:17px 28px;border-top:1px dashed #c5c6d1}
+.tools button{color:#3138ba;font-size:14px;padding:0}
+.tools button:hover{text-decoration:underline}
+.decision{padding:21px 28px;border-top:1.5px solid var(--ink)}
+.decision:not(.blocked){background:var(--lime)}
+.decision p{font-size:15px;margin-top:5px}
+dialog{color:inherit;padding:0;border:2px solid var(--ink);box-shadow:5px 5px var(--ink);border-radius:8px;max-width:min(620px,92vw)}
+dialog::backdrop{background:#0a0c27ad}
+.dialogHead{padding:20px 26px;border-bottom:1px solid var(--line);position:sticky;top:0;background:white}
+#close{font-size:30px}
+#modalBody{padding:22px 26px}
+#modalBody h3{margin:18px 0 10px}
+#modalBody h3:first-child{margin-top:0}
+pre,.terminal{background:var(--ink);color:#f5f6ff;font:14px/1.6 var(--mono);padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px}
+mark{background:var(--lime)}
+.testbed,.engineering{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:30px}
+.testbed p,.engineering p{margin:14px 0 20px}
+.testbed .end{grid-column:1/-1}
+.controls{gap:10px}
+.hint,.engineering p{color:var(--muted);font-size:15px}
+button:disabled{opacity:.45;cursor:default}
+.terminal{color:var(--lime);white-space:normal}
+.logtitle{border-bottom:1px solid #555669;padding-bottom:15px;color:#fff}
+ol{padding-left:25px}
+li{padding:6px 0}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:25px}
+.flow>div{display:grid;padding:18px;border-left:1px solid var(--line);font-size:14px}
+.flow strong{font-size:37px;letter-spacing:-2px}
+.flow>div:last-child{background:var(--lime)}
+.engineering{padding-inline:0}
+.engineering h3{margin-top:22px;font-size:18px}
+@media(max-width:800px){
+.cases button{font-size:14px;gap:7px;padding:10px}
+.heading,.pair,.decision,.ehead,.tools{padding-inline:18px}
+.testbed,.engineering{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+.cases{display:grid;grid-template-columns:1fr 1.32fr 1fr;gap:6px;margin-bottom:15px}
+.cases button{padding:9px 3px;flex-direction:column;line-height:1.16;font-size:13px}
+.cases button span{font-size:11px}
+.heading,.pair,.decision,.tools{padding:15px}
+.heading{gap:10px}
+.heading h2{font-size:20px}
+.kicker{font-size:10px;letter-spacing:0}
+.score{min-width:61px;font-size:14px}
+.score strong{font-size:33px}
+.ehead{display:none}
+.pair{grid-template-columns:23px 1fr;gap:4px 8px;font-size:14px}
+.pair i{grid-row:1/3;grid-column:1;width:21px;line-height:21px}
+.pair i:before,.pair i:after{display:none}
+.pair>div{grid-column:2}
+.tools{gap:10px 15px}
+.tools button{font-size:13px}
+.decision{align-items:flex-start;flex-direction:column;gap:12px}
+.testbed{padding:15px}
+.flow{grid-template-columns:1fr 1fr}
+.flow>div{padding:12px}
+.terminal,pre{font-size:12px;padding:13px}
+}
+</style></head>
+<body>
+<header>
+<a class="brand" href="#review"><svg width="36" height="38" viewBox="0 0 38 38" aria-hidden="true"><path fill="#d2ff5a" d="M1 7h7v23h19v6H1zM11 2h19l7 7v18H11z"/><path fill="none" stroke="#15161c" stroke-width="3.6" d="m16 14 6 6L32 9"/></svg>CvApplier</a>
+<div class="kicker">Workbench</div>
+<nav aria-label="Demo">
+<a href="#review"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8m-4-4v8"/></svg>Match lab</a>
+<a href="#delivery"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 8 10-8"/></svg>Delivery test</a>
+<a href="#engineering"><svg viewBox="0 0 24 24"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>Engineering</a>
+</nav>
+<div class="offline"><i></i> Offline demo<p>Fictional CV and jobs.<br>Simulated AI responses.<br>No data leaves this page.</p><div class="ruler"></div></div>
+</header>
+<main>
+<noscript>Enable JavaScript to try the fictional examples.</noscript>
+<section id="review" aria-labelledby="title">
+<div class="hero">
+ <div><div class="eyebrow">01 &nbsp; / &nbsp; Evidence check</div>
+ <h1 id="title">Match lab<span>.</span></h1>
+ <p>Can a 9/10 match survive a missing skill? Change the sample CV and watch the decision change.</p></div><svg class="loupe" viewBox="0 0 414 226" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#16171c"/></pattern>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path stroke="#14161c" stroke-width="3" d="M3 0V6"/></pattern>
+ </defs>
+ <ellipse cx="220" cy="201" rx="136" ry="13" fill="url(#dots)"/>
+ <g stroke="#14161c" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+  <g fill="#d2ff5a"><path d="M65 43q-1 24-22 27 21 1 23 25 1-22 22-26-22-1-23-26Z"/><path d="M347 22q0 18-17 21 17 1 19 21 1-19 17-22-17-1-19-20Z"/></g>
+  <path d="M94 22v17m-8-8h16m260 84v21m-10-11h21" stroke="white" stroke-width="3"/>
+  <path d="M148 103C104 78 98 143 63 128" stroke-width="9"/>
+  <g fill="#fff"><path d="M66 118c10 1 6 20-1 21l-7-1c-15 13-41-2-37-11 2-4 8-2 12 0-11-6-15-12-10-16 5-3 9 1 16 6-9-10-8-17-3-17s11 10 15 14c-4-11 3-20 8-11l7 15Z"/><path d="M49 124q0-6 7-9m6 4-4 14"/></g>
+  <path d="M174 145q4 27-22 37m73-34q2 34 27 36" stroke-width="10"/>
+  <path fill="#d2ff5a" d="M159 175c12 15 1 24-6 25l-54 2c-2-17 8-25 27-23l10-10 12 5Zm84 3c-4 8-4 20 5 22l56-1c-1-17-12-20-27-21l-10-11-12 9Z"/>
+  <path stroke-width="3" d="M102 194h57m-31-17 4 5m3-9 5 6m103 13h59m-26-16-4 6m-5-11-4 7"/>
+  <g transform="rotate(-10 196 92)">
+   <path fill="#14161c" d="M144 21h92l31 33v107H144z"/><path fill="#fff" d="M135 14h93l31 33v106H135z"/>
+   <path d="M228 14v33h31" fill="#d2ff5a"/>
+   <path d="M145 23h43v6h-43z" fill="url(#hatch)" stroke="none"/>
+   <path stroke-width="5" d="M155 124h55m-55 13h78"/>
+   <ellipse cx="173" cy="68" rx="6" ry="14" fill="#14161c"/>
+   <path d="M177 87q10 22 30 13 7-3 10-11" stroke-width="5"/>
+   <path stroke-width="3" d="M163 44q5-8 13-6"/>
+  </g>
+  <path stroke-width="9" d="M238 116q24 43 57 19"/>
+  <g class="glass">
+   <path stroke-width="18" d="m261 91 61 57"/><path stroke="#d2ff5a" stroke-width="9" d="m261 91 61 57"/>
+   <circle cx="234" cy="67" r="46" fill="#14161c"/>
+   <circle cx="231" cy="64" r="46" fill="#d2ff5a"/>
+   <circle cx="231" cy="64" r="36" fill="#c9dbff"/>
+   <path fill="url(#dots)" stroke="none" d="M197 66q18 38 68-1a34 34 0 0 1-68 1"/>
+   <ellipse cx="232" cy="61" rx="10" ry="20" fill="#14161c" transform="rotate(-10 232 61)"/>
+   <path stroke="white" stroke-width="5" d="M205 58q2-12 13-16m11 12 3-2"/>
+  </g>
+  <path fill="#fff" d="M286 146c-9 3-17-10-13-17l6-10q8-16 15-10l3 3q10-5 12 5 9-1 10 7 6 5-3 18c-8 13-22 11-30 4Z"/>
+  <path stroke-width="3" d="m297 112-6 9m18-4-6 10m16-3-7 10m-32-4 10-8q13-5 7 8l-5 4"/>
+  <path stroke="white" d="m303 67 20-1m-22-13 14-9m-13 35 16 6M98 160l-19 7m26 1-7 6"/>
+ </g>
+</svg>
+
+</div>
+<div class="desk">
+ <div class="cases" role="group" aria-label="Try a scenario">
+ <button data-case="Linden Archive"><span>A</span>Full CV</button>
+ <button data-case="Missing proof"><span>B</span>Remove SQL evidence</button>
+ <button data-case="Elm Dataset"><span>C</span>Below the cutoff</button>
+ </div>
+ <div class="sheet">
+ <div class="heading"><div><span id="company" class="kicker"></span><h2 id="role"></h2></div>
+ <div class="score" aria-label="Model score"><strong id="number"></strong><span>/10</span><div class="meter" aria-hidden="true"></div></div></div>
+ <div class="ehead"><span>Job requirement</span><span>Evidence from the CV</span></div>
+ <div id="quotes"></div>
+ <div class="tools"><button id="documents">Compare original texts ↗</button><button id="response">View model JSON ↗</button></div>
+ <div class="decision" aria-live="polite" aria-atomic="true"><div><h3 id="result"></h3><p id="reason"></p></div>
+ <button class="solid" id="draft">View draft &nbsp; ↗</button></div>
+ </div>
+ <div class="end"><span>Fictional data · The score estimates CV fit.</span><a href="#delivery">Next &nbsp; Delivery test →</a></div>
+</div></section>
+<section id="delivery" aria-labelledby="dtitle" hidden>
+<div class="hero"><div><div class="eyebrow">02 &nbsp; / &nbsp; SQLite</div>
+<h1 id="dtitle">One attempt<span>.</span></h1>
+<p>A server might accept a message just before the connection drops. Test how CvApplier handles a second attempt.</p></div></div>
+<div class="desk"><div class="testbed">
+ <div><div class="kicker">Simulated delivery</div><h2 id="dheading"></h2>
+ <p id="dmessage" aria-live="polite"></p>
+ <div class="controls"><button id="advance" class="solid">Simulate timeout →</button><button id="restart">Reset</button></div>
+ <p class="hint">This example uses a temporary database. No mail leaves the app.</p>
+ </div>
+ <div class="terminal"><div class="logtitle">SQLite &nbsp; / &nbsp; attempts <span id="records"></span></div>
+ <ol id="events"></ol></div>
+<div class="end"><span>Uncertain deliveries need human review.</span><a href="#engineering">Next &nbsp; Engineering →</a></div>
+</div></section>
+<section id="engineering" aria-labelledby="etitle" hidden>
+<div class="hero"><div><div class="eyebrow">03 &nbsp; / &nbsp; Python</div>
+<h1 id="etitle">Under the hood<span>.</span></h1>
+<p>The model proposes a score and quotes. Python checks eligibility and looks for the exact words in both sources.</p></div></div>
+<div class="desk"><div class="flow" id="flow"></div>
+<details><summary>Read the Python quote check</summary><pre id="source"></pre></details>
+<details><summary>Reproduce the demo</summary><p>Run <code>python demo.py --json</code> after installing the dependencies. HTTPX returns local examples, the Anthropic SDK parses mock responses into Pydantic models and SQLite records a simulated attempt. This page replays that trace.</p></details>
+<div class="engineering">
+<div><h2>What happens to the jobs?</h2>
+<article><h3>01 &nbsp; Collect and filter</h3><p>A syndicated copy and a hybrid role outside the sample commute area drop out before scoring.</p></article>
+<article><h3>02 &nbsp; Check the assessment</h3><p>A draft requires 8/10 or higher, confirmed eligibility, no blockers and two distinct supporting quotes from each source.</p></article>
+<article><h3>03 &nbsp; Prepare for review</h3><p>Only supported CV excerpts go into the draft. The applicant checks the result.</p></article>
+</div>
+<div><h2>Where can it fail?</h2>
+<article><h3>Quotes need context</h3><p>A real quote can still be irrelevant. Someone who wrote one SQL query may lack the experience a role demands.</p></article>
+<article><h3>Coverage is incomplete</h3><p>Some boards omit dates or restrict access. The desktop app keeps those leads separate from verified matches.</p></article>
+<article><h3>Delivery can be uncertain</h3><p>Reserving a role before handoff prevents a duplicate. If the process crashes mid-attempt, a person must check its status.</p></article>
+</div></div>
+<div class="end"><span>Built with AI coding assistance.</span><a href="#review">Back to match lab ↑</a></div>
+</div></section></main>
+<dialog aria-labelledby="modalTitle"><div class="dialogHead"><div><div class="kicker">Fictional example</div><h2 id="modalTitle"></h2></div><button id="close" aria-label="Close dialog">×</button></div><div id="modalBody"></div></dialog>
+<script type="application/json" id="data">{"cases": {"Linden Archive": {"job": {"source": "employer", "market": "germany", "title": "Working Student · Backend Engineering", "company": "Linden Archive", "location": "Germany (remote)", "url": "https://linden.example/jobs/42", "apply_url": "", "description": "Join our platform team for 16 hours per week. Build Python APIs for our catalogue. Write SQL queries to check imported records. We work in English. This position is fully remote within Germany."}, "response": {"match_score": 9, "posting_language": "en", "language_requirement": "english_ok", "matching_strengths": ["Python API development", "SQL data checks"], "gaps": ["Production scale is unknown."], "verdict": "The library and data projects provide evidence for both core tasks.", "evidence": [{"requirement": "Build Python APIs", "cv_fact": "Built a Python API for a library catalogue."}, {"requirement": "Write SQL queries", "cv_fact": "Wrote SQL queries to find duplicate records."}], "all_mandatory_met": true, "work_mode": "fully_remote_germany", "application_method": "portal", "email_instruction": "", "documents": "cv_only", "blockers": []}, "evidence": [{"requirement": "Build Python APIs", "fact": "Built a Python API for a library catalogue.", "posting": true, "cv": true}, {"requirement": "Write SQL queries", "fact": "Wrote SQL queries to find duplicate records.", "posting": true, "cv": true}], "lines": ["Built a Python API for a library catalogue.", "Wrote SQL queries to find duplicate records.", "Added regression tests for import errors."], "reason": "", "draft": {"candidate": "Alex Sample", "degree": "MSc Computer Science", "role": "Working Student · Backend Engineering", "company": "Linden Archive", "highlights": ["Built a Python API for a library catalogue.", "Wrote SQL queries to find duplicate records."]}}, "Missing proof": {"job": {"source": "employer", "market": "germany", "title": "Working Student · Backend Engineering", "company": "Linden Archive", "location": "Germany (remote)", "url": "https://linden.example/jobs/42", "apply_url": "", "description": "Join our platform team for 16 hours per week. Build Python APIs for our catalogue. Write SQL queries to check imported records. We work in English. This position is fully remote within Germany."}, "response": {"match_score": 9, "posting_language": "en", "language_requirement": "english_ok", "matching_strengths": ["Python API development", "SQL data checks"], "gaps": ["Production scale is unknown."], "verdict": "The library and data projects provide evidence for both core tasks.", "evidence": [{"requirement": "Build Python APIs", "cv_fact": "Built a Python API for a library catalogue."}, {"requirement": "Write SQL queries", "cv_fact": "Wrote SQL queries to find duplicate records."}], "all_mandatory_met": true, "work_mode": "fully_remote_germany", "application_method": "portal", "email_instruction": "", "documents": "cv_only", "blockers": []}, "evidence": [{"requirement": "Build Python APIs", "fact": "Built a Python API for a library catalogue.", "posting": true, "cv": true}, {"requirement": "Write SQL queries", "fact": "Wrote SQL queries to find duplicate records.", "posting": true, "cv": false}], "lines": ["Built a Python API for a library catalogue.", "Added regression tests for import errors."], "reason": "Fewer than two traceable CV matches", "draft": null}, "Elm Dataset": {"job": {"source": "employer", "market": "germany", "title": "Working Student · Data Quality", "company": "Elm Dataset", "location": "Mannheim", "url": "https://elm.example/jobs/11", "apply_url": "", "description": "Help the team validate research data. Use SQL to check new datasets. Write regression tests for the import pipeline. Experience with dbt is helpful. This role is based in Mannheim. English is the working language."}, "response": {"match_score": 7, "posting_language": "en", "language_requirement": "english_ok", "matching_strengths": ["SQL", "Regression testing"], "gaps": ["No evidence of dbt experience."], "verdict": "Two requirements are supported, but the candidate has no documented dbt experience.", "evidence": [{"requirement": "Use SQL", "cv_fact": "Wrote SQL queries to find duplicate records."}, {"requirement": "Write regression tests", "cv_fact": "Added regression tests for import errors."}], "all_mandatory_met": true, "work_mode": "on_site_or_hybrid", "application_method": "portal", "email_instruction": "", "documents": "cv_only", "blockers": []}, "evidence": [{"requirement": "Use SQL", "fact": "Wrote SQL queries to find duplicate records.", "posting": true, "cv": true}, {"requirement": "Write regression tests", "fact": "Added regression tests for import errors.", "posting": true, "cv": true}], "lines": ["Built a Python API for a library catalogue.", "Wrote SQL queries to find duplicate records.", "Added regression tests for import errors."], "reason": "Below 8/10 threshold or invalid score", "draft": null}}, "delivery": {"first": "unverified_check_manually", "retry": "Duplicate blocked", "records": 1, "stored": "unverified_check_manually"}, "flow": {"fetched": 4, "distinct": 3, "assessed": 2, "ready": 1}, "excluded": [{"title": "Working Student · Cloud Operations", "reason": "Work location unconfirmed"}], "source": "def validate_quotes(job, ev, cv):\n    # Validate quotes against real CV fields, never against LLM paraphrases.\n    facts = [s for s in cv[\"skills\"] if not re.match(r\"English|German|Turkish\", s)] + [\n        v\n        for section in (\"experience\", \"education\")\n        for record in cv[section]\n        for k, v in record.items()\n        if k in (\"role\", \"description\", \"highlights\") and isinstance(v, str)\n    ]\n    pairs = [\n        (x.requirement.strip().casefold(), x.cv_fact.strip().casefold())\n        for x in ev.evidence\n        if len(x.cv_fact.strip()) \u003e= 3\n        and len(x.requirement.strip()) \u003e= 3\n        and x.requirement in job.description\n        and any(x.cv_fact in v for v in facts)\n    ]\n    if len({p[0] for p in pairs}) \u003c 2 or len({p[1] for p in pairs}) \u003c 2:\n        return \"Fewer than two traceable CV matches\"\n    return \"\"\n"}</script>
+<script>'use strict';
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('data').textContent);
+const make = (tag, text, cls='') => {
+  const node = document.createElement(tag);
+  node.className=cls;
+  node.textContent=text;
+  return node;
+};
+let active, step=0;
+function route(){
+  const page = ['review','delivery','engineering'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'review';
+  for(const section of document.querySelectorAll('main>section')) section.hidden=section.id!==page;
+  for(const item of document.querySelectorAll('nav a')){
+    if(item.hash==='#'+page) item.setAttribute('aria-current','page');
+    else item.removeAttribute('aria-current');
+  }
+  window.scrollTo(0,0);
+}
+function select(key){
+  active=data.cases[key];
+  for (const button of document.querySelectorAll('[data-case]')) button.setAttribute('aria-pressed',String(button.dataset.case===key));
+  $('company').textContent=active.job.company+'  /  '+active.job.location;
+  $('role').textContent=active.job.title;
+  $('number').textContent=active.response.match_score;
+  document.querySelector('.meter').style.setProperty('--score', active.response.match_score*10+'%');
+  $('quotes').replaceChildren();
+  for(const pair of active.evidence){
+    const row=make('div','','pair');
+    const left=make('div',pair.requirement);
+    const right=make('div',pair.fact);
+    if (!pair.cv){
+      right.className='missing';
+      right.append(make('small','Model quote missing from CV'));
+    }
+    const mark=make('i',pair.cv && pair.posting?'✓':'×',pair.cv && pair.posting?'ok':'absent');
+    mark.setAttribute('aria-label',pair.cv && pair.posting?'Found in both texts':'Unverified');
+    row.append(left,mark,right);
+    $('quotes').append(row);
+  }
+  const ready=!!active.draft;
+  $('result').textContent=ready?'Ready for review':active.reason.startsWith('Fewer')?'Draft blocked · Missing evidence':'Draft blocked · Below 8/10';
+  $('reason').textContent=ready?'Both pairs appear in the sources. Try removing the SQL evidence.':
+    active.reason.startsWith('Fewer')?'Only one pair is traceable. The model response stayed the same.':
+    'Both pairs check out, but the model found no evidence of dbt experience.';
+  $('result').parentNode.parentNode.classList.toggle('blocked',!ready);
+  $('draft').hidden=!ready;
+}
+function modal(title,...nodes){
+  $('modalTitle').textContent=title;
+  $('modalBody').replaceChildren(...nodes);
+  document.querySelector('dialog').showModal();
+}
+function highlighted(text,terms){
+  const p=make('p','');
+  const found=terms.filter(term=>text.includes(term)).sort((a,b)=>text.indexOf(a)-text.indexOf(b));
+  let start=0;
+  for(const term of found){
+    const at=text.indexOf(term,start);
+    if(at<0) continue;
+    p.append(text.slice(start,at),make('mark',term));
+    start=at+term.length;
+  }
+  p.append(text.slice(start));
+  return p;
+}
+$('documents').onclick=()=>modal('Check the source text',
+  make('h3',active.job.title),highlighted(active.job.description,active.evidence.map(e=>e.requirement)),
+  make('h3','Alex Sample · CV excerpts'),...active.lines.map(line=>highlighted(line,active.evidence.map(e=>e.fact))),
+  make('p','Highlighted text appears in the proposed evidence. Compare the meaning yourself.','hint'));
+$('response').onclick=()=>modal('Simulated model response',make('pre',JSON.stringify(active.response,null,2)));
+$('draft').onclick=()=>{
+  const draft=active.draft;
+  if(!draft)return;
+  modal('Tailored CV excerpt',make('p',draft.role+' · '+draft.company),
+    make('h3',draft.candidate+' · '+draft.degree),make('p','Selected project experience'),
+    ...draft.highlights.map(h=>make('p','• '+h)),
+    make('p','Reviewer note · '+active.response.gaps.join(' '),'hint'));
+};
+const dialog=document.querySelector('dialog');
+$('close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog) {
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();
+}};
+function delivery(){
+  const d=data.delivery;
+  const labels=['Ready to simulate','Outcome unknown',d.retry];
+  const messages=[
+    'Start with a new application. The app will record the role before the simulated handoff.',
+    'The connection timed out. The database still holds the attempt. What happens if the same role comes in again?',
+    'The original record is still there. Check the sent mailbox or employer confirmation before deciding what to do next.'
+  ];
+  $('dheading').textContent=labels[step];
+  $('dmessage').textContent=messages[step];
+  $('advance').textContent=step?'Try the same role again →':'Simulate timeout →';
+  $('advance').hidden=step===2;
+  $('restart').disabled=step===0;
+  $('records').textContent=step?d.records+' row':'0 rows';
+  const events=['Waiting for an attempt'];
+  if(step) events.splice(0,1,'Reserve role · pending','Simulated timeout',d.first);
+  if(step===2) events.push('Same role detected',d.retry,'State · '+d.stored);
+  $('events').replaceChildren(...events.map(text=>make('li',text)));
+}
+$('advance').onclick=()=>{step=Math.min(2,step+1);delivery();if(step===2)$('restart').focus();};
+$('restart').onclick=()=>{step=0;delivery();$('advance').focus();};
+for(const button of document.querySelectorAll('[data-case]')) button.onclick=()=>select(button.dataset.case);
+for(const [k,label] of Object.entries({fetched:'Sample postings',distinct:'Distinct roles',assessed:'Model assessments',ready:'Draft for review'})){
+  const item=make('div','');
+  item.append(make('strong',data.flow[k]),make('span',label));
+  $('flow').append(item);
+}
+$('source').textContent=data.source;
+window.addEventListener('hashchange',route);
+select('Linden Archive');
+delivery();
+route();
+</script></body></html>
