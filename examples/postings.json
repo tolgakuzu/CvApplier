@@ -1,0 +1,38 @@
+[
+  {
+    "source": "employer",
+    "market": "germany",
+    "title": "Working Student · Backend Engineering",
+    "company": "Linden Archive",
+    "location": "Germany (remote)",
+    "url": "https://linden.example/jobs/42",
+    "description": "Join our platform team for 16 hours per week. Build Python APIs for our catalogue. Write SQL queries to check imported records. We work in English. This position is fully remote within Germany."
+  },
+  {
+    "source": "board",
+    "market": "germany",
+    "title": "Working Student · Backend Engineering",
+    "company": "Linden Archive GmbH",
+    "location": "Germany (remote)",
+    "url": "https://board.example/jobs/472?utm_campaign=spring",
+    "description": "Reposted on a job board. Join the catalogue team at Linden Archive."
+  },
+  {
+    "source": "employer",
+    "market": "germany",
+    "title": "Working Student · Data Quality",
+    "company": "Elm Dataset",
+    "location": "Mannheim",
+    "url": "https://elm.example/jobs/11",
+    "description": "Help the team validate research data. Use SQL to check new datasets. Write regression tests for the import pipeline. Experience with dbt is helpful. This role is based in Mannheim. English is the working language."
+  },
+  {
+    "source": "employer",
+    "market": "germany",
+    "title": "Working Student · Cloud Operations",
+    "company": "Kite Compute",
+    "location": "Berlin",
+    "url": "https://kite.example/jobs/5",
+    "description": "Our team maintains a compute cluster. This is a hybrid role with two days a week in the office in Berlin. The team works in English."
+  }
+]

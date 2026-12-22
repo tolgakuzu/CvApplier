@@ -1,0 +1,10 @@
+{
+  "name": "Alex Sample",
+  "skills": ["Git", "Linux", "JavaScript"],
+  "education": [{"role": "MSc Computer Science", "description": "Enrolled in a computer science master's programme."}],
+  "experience": [
+    {"role": "Library project", "description": "Built a Python API for a library catalogue."},
+    {"role": "Data project", "description": "Wrote SQL queries to find duplicate records."},
+    {"role": "Testing project", "description": "Added regression tests for import errors."}
+  ]
+}

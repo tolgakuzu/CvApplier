@@ -1,0 +1,38 @@
+{
+  "https://linden.example/jobs/42": {
+    "match_score": 9,
+    "posting_language": "en",
+    "language_requirement": "english_ok",
+    "matching_strengths": ["Python API development", "SQL data checks"],
+    "gaps": ["Production scale is unknown."],
+    "verdict": "The library and data projects provide evidence for both core tasks.",
+    "evidence": [
+      {"requirement": "Build Python APIs", "cv_fact": "Built a Python API for a library catalogue."},
+      {"requirement": "Write SQL queries", "cv_fact": "Wrote SQL queries to find duplicate records."}
+    ],
+    "all_mandatory_met": true,
+    "work_mode": "fully_remote_germany",
+    "application_method": "portal",
+    "email_instruction": "",
+    "documents": "cv_only",
+    "blockers": []
+  },
+  "https://elm.example/jobs/11": {
+    "match_score": 7,
+    "posting_language": "en",
+    "language_requirement": "english_ok",
+    "matching_strengths": ["SQL", "Regression testing"],
+    "gaps": ["No evidence of dbt experience."],
+    "verdict": "Two requirements are supported, but the candidate has no documented dbt experience.",
+    "evidence": [
+      {"requirement": "Use SQL", "cv_fact": "Wrote SQL queries to find duplicate records."},
+      {"requirement": "Write regression tests", "cv_fact": "Added regression tests for import errors."}
+    ],
+    "all_mandatory_met": true,
+    "work_mode": "on_site_or_hybrid",
+    "application_method": "portal",
+    "email_instruction": "",
+    "documents": "cv_only",
+    "blockers": []
+  }
+}
